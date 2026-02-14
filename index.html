@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Will You Be My Galentine? 💖</title>
+
+<style>
+body {
+    margin: 0;
+    height: 100vh;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Comic Sans MS', cursive;
+    background: linear-gradient(to right, #ff9a9e, #fecfef);
+    text-align: center;
+    color: #ff4d6d;
+}
+
+.container {
+    background: white;
+    padding: 40px;
+    border-radius: 25px;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+    width: 350px;
+    position: relative;
+    z-index: 10;
+}
+
+button {
+    padding: 10px 20px;
+    margin: 10px;
+    border: none;
+    border-radius: 15px;
+    cursor: pointer;
+    font-size: 16px;
+    background: #ff6b81;
+    color: white;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #ff8fa3;
+    transform: scale(1.08);
+}
+
+.float {
+    position: absolute;
+    font-size: 24px;
+    animation: floatUp linear infinite;
+}
+
+@keyframes floatUp {
+    from { transform: translateY(100vh); }
+    to { transform: translateY(-10vh); }
+}
+
+.hidden { display: none; }
+
+#twinMeter {
+    font-size: 22px;
+    margin-top: 15px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1 id="question">Hey Twin 💕<br>Will you be my Galentine?</h1>
+
+    <div id="buttons">
+        <button id="yesBtn">OBVIOUSLY 💅</button>
+        <button id="noBtn">Umm... 🤔</button>
+    </div>
+
+    <div id="twinMeter" class="hidden"></div>
+</div>
+
+<script>
+
+let twinLevel = 100;
+
+const emojis = ['💖','💗','💓','💞','🧸','🌸','✨','💅'];
+
+// Floating background emojis
+function floatingEmojis() {
+    setInterval(function() {
+        const el = document.createElement("div");
+        el.className = "float";
+        el.innerText = emojis[Math.floor(Math.random()*emojis.length)];
+        el.style.left = Math.random()*100 + "vw";
+        el.style.animationDuration = (10 + Math.random()*10) + "s";
+        document.body.appendChild(el);
+        setTimeout(function(){ el.remove(); },15000);
+    },500);
+}
+floatingEmojis();
+
+// Move “No” button randomly
+document.getElementById("noBtn").addEventListener("mouseover", function() {
+    this.style.position = "absolute";
+    this.style.left = Math.random()*250 + "px";
+    this.style.top = Math.random()*250 + "px";
+});
+
+// First Yes button click
+document.getElementById("yesBtn").addEventListener("click", function() {
+
+    document.getElementById("question").innerHTML =
+        "I knew it 💖<br>How strong is our twin bond?";
+
+    // Clear previous buttons
+    const buttonsDiv = document.getElementById("buttons");
+    buttonsDiv.innerHTML = "";
+
+    // Create new button dynamically
+    const newBtn = document.createElement("button");
+    newBtn.innerText = "THIS STRONG 💕";
+    newBtn.addEventListener("click", increaseBond);
+    buttonsDiv.appendChild(newBtn);
+
+    // Show Twin Level
+    const meter = document.getElementById("twinMeter");
+    meter.classList.remove("hidden");
+    meter.innerText = "Twin Level: " + twinLevel + "%";
+});
+
+// Increase Twin Bond
+function increaseBond() {
+
+    twinLevel += Math.floor(Math.random()*400) + 200;
+    document.getElementById("twinMeter").innerText =
+        "Twin Level: " + twinLevel + "%";
+
+    if (twinLevel > 5000) {
+        document.getElementById("question").innerText =
+            "OKAYYY POWER TWIN BITCHES 💅👑✨";
+        setTimeout(finalCelebration,1500);
+    }
+    else if (twinLevel > 1000) {
+        document.getElementById("question").innerText =
+            "to new york, paris, edinburgh and beyond ✈️💖";
+    }
+    else if (twinLevel > 300) {
+        document.getElementById("question").innerText =
+            "future apartment roomie 🏙️💞";
+    }
+}
+
+// Final Celebration
+function finalCelebration() {
+
+    document.body.innerHTML =
+        "<div style='text-align:center;'>" +
+        "<h1>YAYYY TWIN 💖</h1>" +
+        "<h2>Happy Galentine's Day 👯‍♀️✨</h2>" +
+        "<p>Forever my chaos partner 💅💞🧸</p>" +
+        "</div>";
+
+    for (let i=0;i<120;i++){
+        const heart = document.createElement("div");
+        heart.innerText = "💖";
+        heart.style.position = "absolute";
+        heart.style.fontSize = "28px";
+        heart.style.left = Math.random()*100 + "vw";
+        heart.style.top = Math.random()*100 + "vh";
+        document.body.appendChild(heart);
+    }
+}
+
+</script>
+
+</body>
+</html>
